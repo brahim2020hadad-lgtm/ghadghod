@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎁 w_gift</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffd6e8, #e0f7ff);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }.container { text-align: center; }
+
+.gift {
+  width: 160px;
+  height: 160px;
+  background: #ff6fa5;
+  border-radius: 16px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  margin: auto;
+}
+
+.gift:hover { transform: scale(1.05); }
+
+.ribbon-vertical {
+  position: absolute;
+  width: 30px;
+  height: 100%;
+  background: #fff;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ribbon-horizontal {
+  position: absolute;
+  width: 100%;
+  height: 30px;
+  background: #fff;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.bow {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 30px;
+  background: #fff;
+  border-radius: 20px;
+}
+
+.text {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #333;
+}
+
+.cat {
+  display: none;
+  margin-top: 20px;
+  animation: pop 0.6s ease-out;
+}
+
+.cat-name {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ff6fa5;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.cat-face {
+  width: 180px;
+  height: 160px;
+  background: #fff;
+  border-radius: 50%;
+  position: relative;
+  margin: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.ear {
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  position: absolute;
+  top: -20px;
+  border-radius: 10px;
+}
+
+.ear.left { left: 20px; transform: rotate(-20deg); }
+.ear.right { right: 20px; transform: rotate(20deg); }
+
+.eye {
+  width: 14px;
+  height: 14px;
+  background: #333;
+  border-radius: 50%;
+  position: absolute;
+  top: 60px;
+}
+
+.eye.left { left: 55px; }
+.eye.right { right: 55px; }
+
+.mouth {
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+}
+
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="gift" onclick="openGift()">
+      <div class="bow"></div>
+      <div class="ribbon-vertical"></div>
+      <div class="ribbon-horizontal"></div>
+    </div>
+    <div class="text">اضغط على الهدية 🎁</div><div class="cat" id="cat">
+  <div class="cat-name">Ghadghod</div>
+  <div class="cat-face">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="mouth">ᵔᴥᵔ</div>
+  </div>
+</div>
+
+  </div>  <script>
+    function openGift() {
+      document.querySelector('.gift').style.display = 'none';
+      document.querySelector('.text').innerText = 'مفاجأة 🎉';
+      document.getElementById('cat').style.display = 'block';
+    }
+  </script></body>
+</html>
